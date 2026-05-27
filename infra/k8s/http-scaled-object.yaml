@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: hungry-sammet-f94a49e65f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-62750f-coll-c5065ae51ad14960b2d279ffcb974756/ # e.g. /infallible-naveen-... hungry-sammet-f94a49e65f/
+  scaleTargetRef:
+    name: hungry-sammet-f94a49e65f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: hungry-sammet-f94a49e65f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
